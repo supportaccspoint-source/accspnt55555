@@ -109,8 +109,8 @@
     const divider = (label) => '<div class="relative flex items-center py-1"><div class="flex-grow border-t border-zinc-200 dark:border-zinc-800"></div><span class="mx-3 shrink-0 text-[10.5px] uppercase tracking-wider text-zinc-400">' + label + '</span><div class="flex-grow border-t border-zinc-200 dark:border-zinc-800"></div></div>';
 
     const html =
-      '<section class="mx-auto w-full max-w-[400px] px-4 py-8 sm:py-12">' +
-        '<div class="overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">' +
+      '<section class="mx-auto w-full min-w-0 max-w-[400px] px-4 py-8 sm:py-12">' +
+        '<div class="w-full min-w-0 max-w-full overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">' +
           '<div class="space-y-3 border-b border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">' +
             '<div class="flex items-center gap-3">' + AP.logoMark('h-9 w-9 rounded-[8px]') +
             '<div class="min-w-0"><h1 id="auth-heading" class="text-[15px] font-bold leading-tight text-zinc-900 dark:text-white">Welcome back</h1>' +
@@ -141,7 +141,7 @@
           // ----- Panel: Create Account -----
           '<div id="panel-register" class="hidden p-5 auth-panel">' +
             (cfg.require_manual_approval === false ? '<div class="alert alert-info mb-1"><i data-lucide="info" class="mt-px h-4 w-4 shrink-0"></i><span>New accounts are activated immediately — no approval wait.</span></div>' : '') +
-            '<form data-register-form class="space-y-3.5" novalidate>' +
+            '<form data-register-form class="w-full min-w-0 max-w-full space-y-3.5" novalidate>' +
               alertBox('') +
               '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label class="label" for="reg-username">Username</label><input id="reg-username" name="username" type="text" class="input mono" autocomplete="username" placeholder="alex_rivera" maxlength="20" required></div>' +
               '<div><label class="label" for="reg-name">Full Name</label><input id="reg-name" name="name" type="text" class="input" autocomplete="name" placeholder="Alex Rivera" maxlength="80" required></div></div>' +
@@ -149,9 +149,9 @@
               '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label class="label" for="reg-pass">Password</label>' + passField('reg-pass', 'password', 'Min 8 chars', 'new') + '</div>' +
               '<div><label class="label" for="reg-confirm">Confirm Password</label>' + passField('reg-confirm', 'confirmPassword', 'Repeat password', 'new') + '</div></div>' +
               captchaBox +
-              '<button type="submit" class="btn btn-accent btn-lg w-full" data-register-submit><i data-lucide="user-plus"></i>Create Accounts (Submit for Approval)</button>' +
+              '<button type="submit" class="btn btn-accent btn-lg h-auto min-h-[40px] w-full min-w-0 max-w-full whitespace-normal break-words px-3 py-2 text-center leading-snug" data-register-submit><i data-lucide="user-plus"></i><span class="min-w-0 break-words">Create Accounts (Submit for Approval)</span></button>' +
               divider('or instant') +
-              '<button type="button" class="btn btn-secondary w-full" data-google-prompt>' + GOOGLE_G_ICON + 'Continue with Google (Approved Automatically)</button>' +
+              '<button type="button" class="btn btn-secondary h-auto min-h-[38px] w-full min-w-0 max-w-full whitespace-normal break-words px-3 py-2 text-center text-[12.5px] leading-snug" data-google-prompt>' + GOOGLE_G_ICON + '<span class="min-w-0 break-words">Continue with Google (Approved Automatically)</span></button>' +
               '<p class="pt-1 text-center text-[11px] text-zinc-400">Questions before registering? <button type="button" class="font-semibold text-[#c81e1e] hover:underline" data-open-support>Chat with support</button></p>' +
             '</form>' +
           '</div>' +

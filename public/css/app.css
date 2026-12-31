@@ -9,3 +9,8 @@
 #notif-panel [data-notif-list]{overflow-x:hidden}
 #notif-panel [data-notif-id]{min-width:0;white-space:normal}
 #notif-panel [data-notif-id] p{overflow-wrap:anywhere;word-break:break-word}
+/* Auth signup: allow long Google button text to wrap on narrow screens */
+.h-auto{height:auto}
+.max-w-full{max-width:100%}
+.whitespace-normal{white-space:normal}
+[data-google-prompt]{height:auto;min-height:38px;white-space:normal;overflow-wrap:break-word;max-width:100%}
