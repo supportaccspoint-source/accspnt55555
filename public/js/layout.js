@@ -88,7 +88,6 @@
     return '<nav class="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#09090b]" aria-label="Storefront sections"><div class="mx-auto flex max-w-[1280px] items-center gap-5 overflow-x-auto px-4 no-scrollbar sm:gap-7">' +
       PUBLIC_TABS.map((t) => '<a href="' + t.href + '" data-link class="nav-tab ' + (cur === t.key ? 'nav-tab-active' : '') + '"' + (cur === t.key ? ' aria-current="page"' : '') + '>' + t.label + '</a>').join('') +
       '<button type="button" class="nav-tab" data-open-chat aria-label="Open support chat"><i data-lucide="message-circle" class="h-3.5 w-3.5"></i>Support<span data-chat-badge class="hidden ml-0.5 inline-flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-[#c81e1e] px-1 text-[9.5px] font-bold leading-none text-white">0</span></button>' +
-      '<a href="/dashboard?tab=overview" data-link class="nav-tab ml-auto hidden lg:inline-flex"><i data-lucide="wallet" class="h-3.5 w-3.5"></i>Wallet &amp; Assets</a>' +
     '</div></nav>';
   };
 
@@ -127,9 +126,30 @@
     const fallbackCols = [
       { title: 'Marketplace', enabled: true, links: [{ label: 'All Products', url: '/', enabled: true }, { label: 'Special Deals', url: '/deals', enabled: true }, { label: 'Blog', url: '/blog', enabled: true }] },
       { title: 'Company', enabled: true, links: [{ label: 'About Us', url: '/about', enabled: true }, { label: 'Contact', url: '/contact', enabled: true }, { label: 'Terms of Service', url: '/terms', enabled: true }] },
-      { title: 'Support', enabled: true, links: [{ label: 'Support Messenger', url: '#chat', enabled: true }, { label: 'My Dashboard', url: '/dashboard', enabled: true }] }
+      { title: 'Support', enabled: true, links: [{ label: 'Support Messenger', url: '#chat', enabled: true }, { label: 'My Dashboard', url: '/dashboard', enabled: true }, { label: 'Deposit Crypto', url: '/dashboard?tab=deposits', enabled: true }, { label: 'Admin Panel', url: '/admin', enabled: true }] }
     ];
-    const cols = (Array.isArray(footer.columns) && footer.columns.length ? footer.columns : fallbackCols).filter((c) => c && c.enabled !== false && c.title);
+    const currentUser = AP.state.user;
+    const isLoggedIn = !!currentUser;
+    const isBuyer = isLoggedIn && currentUser.role === 'BUYER';
+    const isSuperAdmin = isLoggedIn && currentUser.role === 'SUPER_ADMIN';
+    function footerLinkVisible(l) {
+      const label = String(l.label || '').trim().toLowerCase();
+      const raw = String(l.url || '').trim();
+      let path = raw;
+      try { path = new URL(raw, location.origin).pathname; } catch (_) {}
+      path = path.replace(/\/+$/, '') || '/';
+      if (path === '/dashboard' || path.indexOf('/dashboard/') === 0) return isBuyer;
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return isSuperAdmin;
+      if (label === 'my dashboard' || label === 'deposit crypto') return isBuyer;
+      if (label === 'admin panel') return isSuperAdmin;
+      return true;
+    }
+    const cols = (Array.isArray(footer.columns) && footer.columns.length ? footer.columns : fallbackCols)
+      .filter((c) => c && c.enabled !== false && c.title)
+      .map((c) => Object.assign({}, c, {
+        links: (Array.isArray(c.links) ? c.links : []).filter((l) => l && l.enabled !== false && l.label && l.url && footerLinkVisible(l))
+      }))
+      .filter((c) => c.links.length > 0);
     const linkCls = 'text-xs text-zinc-400 transition-colors hover:text-white';
     function footerLink(l) {
       const url = String(l.url || '');
@@ -141,7 +161,7 @@
       return '<a href="' + esc(url) + '" data-link class="' + linkCls + '">' + label + '</a>';
     }
     const colsHtml = cols.map((c) => '<div class="min-w-0"><h3 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-500">' + esc(c.title) + '</h3><ul class="mt-3 space-y-2">' +
-      (Array.isArray(c.links) ? c.links : []).filter((l) => l && l.enabled !== false && l.label && l.url).map((l) => '<li>' + footerLink(l) + '</li>').join('') + '</ul></div>').join('');
+      c.links.map((l) => '<li>' + footerLink(l) + '</li>').join('') + '</ul></div>').join('');
 
     const socialItems = (Array.isArray(footer.socials) ? footer.socials : []).filter((s) => s && s.enabled !== false && s.url);
     const socialsHtml = socialItems.length ? '<div class="mt-4 flex flex-wrap items-center gap-2">' + socialItems.map((s) => {
